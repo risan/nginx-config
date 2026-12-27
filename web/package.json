@@ -51,6 +51,15 @@
     "vitest": "^5.0.3",
     "wrangler": "^4.145.0"
   },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^7.2.1"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  },
   "engines": {
     "node": ">=22.12.0"
   }
