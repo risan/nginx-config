@@ -45,6 +45,7 @@
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.3",
     "cf": "^1.4.0",
+    "miniflare": "^5.20261217.1",
     "oxfmt": "^0.71.0",
     "oxlint": "^1.86.0",
     "prettier": "^3.9.9",

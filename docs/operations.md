@@ -18,9 +18,11 @@ npm run deploy:dry-run
 npm run deploy
 ~~~
 
-The deploy command requires the operator's Cloudflare authentication; this
-repository records no deployment result or public URL, and it has no GitHub
-Actions deployment workflow for the app. A user still validates and mounts the
+Cloudflare Workers Builds deploys each change of `main` to
+<https://nginx-config.risanb.com>. `npm run deploy` is for a deployment by hand
+and requires the operator's Cloudflare authentication. To go back, restore an
+older version in Cloudflare: a commit from before the `cf:deploy` script existed
+cannot be built any more. A user still validates and mounts the
 downloaded file into the NGINX runtime.
 
 ## Local container

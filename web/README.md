@@ -41,7 +41,8 @@ First run of the browser tests needs `npx playwright install chromium`.
 ## Deploy
 
 `cloudflare.config.ts` serves `./dist` as Workers static assets with a 404 page. `public/_headers` sets
-security headers and immutable caching for `/_astro/*`. Run `npx cf auth login` once, then
-`npm run deploy`.
+security headers and immutable caching for `/_astro/*`. Cloudflare Workers Builds
+deploys each change of `main` to `nginx-config.risanb.com`: it builds in `web/` and runs `npm run cf:deploy`.
+`npm run deploy` does the same by hand and needs `npx cf auth login` once.
 
 `no-control-regex` is off: the option validators in `lib/options.ts` reject control characters on purpose.
