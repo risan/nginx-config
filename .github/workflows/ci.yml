@@ -62,6 +62,9 @@ jobs:
         run: npm --prefix web run test:unit
       - name: Type-check and build the web app
         run: npm --prefix web run build
+      # Checks the Cloudflare package without a login or an upload.
+      - name: Check the Cloudflare package
+        run: npm --prefix web run cf:deploy -- --dry-run
       - name: Install Chromium for browser tests
         working-directory: web
         run: npx playwright install --with-deps chromium

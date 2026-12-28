@@ -12,9 +12,10 @@
     "fmt:check": "oxfmt --check && prettier --check \"src/**/*.astro\"",
     "test:unit": "vitest run",
     "test:browser": "astro build && playwright test",
-    "workers:dev": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy",
-    "deploy:dry-run": "npm run build && wrangler deploy --dry-run"
+    "serve": "node scripts/serve-dist.mjs",
+    "deploy": "npm run build && cf deploy ./dist",
+    "deploy:dry-run": "npm run build && cf deploy ./dist --dry-run",
+    "cf:deploy": "cf deploy ./dist"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
@@ -43,13 +44,14 @@
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.3",
+    "cf": "^1.4.0",
+    "miniflare": "^5.20261217.1",
     "oxfmt": "^0.71.0",
     "oxlint": "^1.86.0",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.3",
-    "wrangler": "^4.145.0"
+    "vitest": "^5.0.3"
   },
   "overrides": {
     "@tailwindcss/typography": {

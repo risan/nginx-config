@@ -1,14 +1,14 @@
 # Operations, containers, and releases
 
 The `web/` directory is the client-only configuration builder (Astro). It is
-deployed separately as static assets with Wrangler; the UI downloads
+deployed separately as static assets with `cf`; the UI downloads
 configuration text and does not run it. The container is a hardened NGINX
 runtime for user sites and services. It ships a small welcome page, uses port
 8080, accepts `Host: localhost`, and rejects unknown hosts with 444.
 
 ## Builder deployment
 
-The app, its Wrangler configuration, and its headers are described in
+The app, its Cloudflare configuration, and its headers are described in
 [`web/README.md`](../web/README.md). From a checked-out repository:
 
 ~~~bash
@@ -18,9 +18,11 @@ npm run deploy:dry-run
 npm run deploy
 ~~~
 
-The deploy command requires the operator's Cloudflare authentication; this
-repository records no deployment result or public URL, and it has no GitHub
-Actions deployment workflow for the app. A user still validates and mounts the
+Cloudflare Workers Builds deploys each change of `main` to
+<https://nginx-config.risanb.com>. `npm run deploy` is for a deployment by hand
+and requires the operator's Cloudflare authentication. To go back, restore an
+older version in Cloudflare: a commit from before the `cf:deploy` script existed
+cannot be built any more. A user still validates and mounts the
 downloaded file into the NGINX runtime.
 
 ## Local container
