@@ -23,7 +23,7 @@ Use the **browser builder** when you want a complete `nginx.conf` from bounded
 choices. It runs entirely in the browser: it has no account, API, analytics, or
 server-side configuration service. Pick what you serve and where NGINX runs,
 review the warnings and deploy steps, then copy or download the file. The app
-lives in [`web/`](web/) (Astro) and is deployed with Wrangler as static assets;
+lives in [`web/`](web/) (Astro) and is deployed with `cf` as static assets;
 see [`web/README.md`](web/README.md).
 
 Use the **checked-in examples** in [`sites-example/`](sites-example/) when you
@@ -67,7 +67,7 @@ npm --prefix web run dev
 The builder imports [`lib/options.ts`](lib/options.ts) and
 [`lib/render.ts`](lib/render.ts) directly. The renderer rejects unknown fields
 and unsafe values; it does not accept raw NGINX directives. Deployment commands
-for the app (Wrangler, headers, previews) are in [`web/README.md`](web/README.md).
+for the app (`cf`, headers, previews) are in [`web/README.md`](web/README.md).
 
 The renderer, its tests, and the scripts are plain TypeScript that Node 24 runs
 without a build step. From the repository root:
@@ -311,7 +311,7 @@ tests/                        renderer and schema tests (node --test)
 scripts/                      examples, nginx -t matrix, and runtime smoke tests
 nginx.conf + sites-example/   examples produced by the renderer
 docker/nginx.conf             the image default (container target, static)
-web/                          browser builder (Astro), deployed with Wrangler
+web/                          browser builder (Astro), deployed with `cf`
 snippets/                     small legacy directives, kept in step with the renderer
 docs/                         tuning, security, operations, migration, research
 Dockerfile / compose.yaml     NGINX runtime image and Compose quick start

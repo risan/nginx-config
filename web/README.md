@@ -9,7 +9,7 @@ Deployed as static assets on Cloudflare Workers (no adapter).
 - Tailwind CSS 4 via `@tailwindcss/vite`, shadcn/ui, lucide-react, IBM Plex (fontsource)
 - TypeScript 6 strict (`@astrojs/check` does not support TypeScript 7 yet)
 - Oxlint, Oxfmt (Prettier with `prettier-plugin-astro` only for `*.astro`)
-- Vitest (unit), Playwright + axe-core (browser, against `wrangler dev`)
+- Vitest (unit), Playwright + axe-core (browser, against `scripts/serve-dist.mjs`)
 
 ## Layout
 
@@ -22,26 +22,26 @@ Deployed as static assets on Cloudflare Workers (no adapter).
 
 ## Scripts
 
-| Script                              | What it does                                         |
-| ----------------------------------- | ---------------------------------------------------- |
-| `npm run dev`                       | Astro dev server                                     |
-| `npm run build`                     | `astro check` then `astro build` into `dist/`        |
-| `npm run preview`                   | Serve `dist/`                                        |
-| `npm run lint`                      | Oxlint over `web/`, `lib/`, `scripts/` and `tests/`  |
-| `npm run fmt` / `npm run fmt:check` | Oxfmt and Prettier (Astro files)                     |
-| `npm run test:unit`                 | Vitest                                               |
-| `npm run test:browser`              | Builds, then runs Playwright against `astro preview` |
-| `npm run workers:dev`               | `wrangler dev` on `dist/`                            |
-| `npm run deploy`                    | Build, then `wrangler deploy`                        |
-| `npm run deploy:dry-run`            | Build, then `wrangler deploy --dry-run`              |
+| Script                              | What it does                                          |
+| ----------------------------------- | ----------------------------------------------------- |
+| `npm run dev`                       | Astro dev server                                      |
+| `npm run build`                     | `astro check` then `astro build` into `dist/`         |
+| `npm run preview`                   | Serve `dist/`                                         |
+| `npm run lint`                      | Oxlint over `web/`, `lib/`, `scripts/` and `tests/`   |
+| `npm run fmt` / `npm run fmt:check` | Oxfmt and Prettier (Astro files)                      |
+| `npm run test:unit`                 | Vitest                                                |
+| `npm run test:browser`              | Builds, then runs Playwright against `serve`          |
+| `npm run serve`                     | Serve `dist/` with `public/_headers`, like production |
+| `npm run deploy`                    | Build, then `cf deploy ./dist`                        |
+| `npm run deploy:dry-run`            | Build, then `cf deploy ./dist --dry-run`              |
 
 First run of the browser tests needs `npx playwright install chromium`.
 `SCREENS=1 npx playwright test screens` writes review screenshots to `test-results/screens/`.
 
 ## Deploy
 
-`wrangler.jsonc` serves `./dist` as Workers static assets with a 404 page. `public/_headers` sets
-security headers and immutable caching for `/_astro/*`. Run `npx wrangler login` once, then
+`cloudflare.config.ts` serves `./dist` as Workers static assets with a 404 page. `public/_headers` sets
+security headers and immutable caching for `/_astro/*`. Run `npx cf auth login` once, then
 `npm run deploy`.
 
 `no-control-regex` is off: the option validators in `lib/options.ts` reject control characters on purpose.

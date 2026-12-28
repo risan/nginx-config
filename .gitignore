@@ -16,7 +16,7 @@ web/.vite/
 .env
 .env.*
 !.env.example
-.wrangler/
+.cloudflare/
 .DS_Store
 *.swp
 *.swo

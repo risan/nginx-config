@@ -1,14 +1,14 @@
 # Operations, containers, and releases
 
 The `web/` directory is the client-only configuration builder (Astro). It is
-deployed separately as static assets with Wrangler; the UI downloads
+deployed separately as static assets with `cf`; the UI downloads
 configuration text and does not run it. The container is a hardened NGINX
 runtime for user sites and services. It ships a small welcome page, uses port
 8080, accepts `Host: localhost`, and rejects unknown hosts with 444.
 
 ## Builder deployment
 
-The app, its Wrangler configuration, and its headers are described in
+The app, its Cloudflare configuration, and its headers are described in
 [`web/README.md`](../web/README.md). From a checked-out repository:
 
 ~~~bash

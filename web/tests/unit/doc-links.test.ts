@@ -29,11 +29,11 @@ describe('rehypeDocLinks', () => {
   })
 
   it('rewrites links to existing repository files', () => {
-    const root = tree('../web/wrangler.jsonc#assets')
+    const root = tree('../web/cloudflare.config.ts#assets')
     rehypeDocLinks()(root, { path: 'docs/x.md' })
 
     expect(root.children[0].properties.href).toBe(
-      'https://github.com/risan/nginx-config/blob/main/web/wrangler.jsonc#assets',
+      'https://github.com/risan/nginx-config/blob/main/web/cloudflare.config.ts#assets',
     )
   })
 
